@@ -71,8 +71,7 @@ dc=megainfo214,dc=com
        ├── cn=sistemas,ou=group,dc=megainfo214,dc=com
        │      [objectClass: posixGroup, top | gidNumber: 2000]
        │
-       └── cn=aweb,ou=group,dc=megainfo214,dc=com
-              [objectClass: posixGroup, top | gidNumber: 3000]
+       └── [cn=aweb,ou=group,dc=megainfo214,dc=com — creado inicialmente (gidNumber: 3000) y eliminado al final con ldapdelete]
 ```
 
 > \* **Nota sobre pertenencia al grupo:** En `juan.ldif`, el usuario `juan` se dio de alta inicialmente con `gidNumber: 2000`, coincidente con el `gidNumber: 2000` del grupo `cn=sistemas,ou=group,dc=megainfo214,dc=com` (grupo primario POSIX). Posteriormente, en los ejercicios de modificación con `ldapmodify` (`juanvizuete2.ldif`), se probó el cambio de `gidNumber` a `4000`.
@@ -85,7 +84,7 @@ dc=megainfo214,dc=com
 | **UO Usuarios** | `ou=people,dc=megainfo214,dc=com` | `top`, `organizationalUnit` | Contenedor de cuentas de usuario. |
 | **UO Grupos** | `ou=group,dc=megainfo214,dc=com` | `top`, `organizationalUnit` | Contenedor de grupos POSIX del sistema. |
 | **Grupo `sistemas`** | `cn=sistemas,ou=group,dc=megainfo214,dc=com` | `posixGroup`, `top` | Grupo principal de sistemas con `gidNumber: 2000`. |
-| **Grupo `aweb`** | `cn=aweb,ou=group,dc=megainfo214,dc=com` | `posixGroup`, `top` | Grupo adicional de desarrollo web con `gidNumber: 3000`. |
+| **Grupo `aweb`** | `cn=aweb,ou=group,dc=megainfo214,dc=com` | `posixGroup`, `top` | Grupo de prueba (`gidNumber: 3000`) creado en `sistemas.ldif` y eliminado posteriormente con `ldapdelete`. |
 | **Usuario `juan`** | `uid=juan,ou=people,dc=megainfo214,dc=com` | `top`, `posixAccount`, `inetOrgPerson`, `shadowAccount` | Cuenta de usuario con datos personales, POSIX y foto JPEG. |
 
 ---
@@ -342,6 +341,18 @@ mail: juan@g.educaand.es
 ![Aplicación y comprobación de alta con slapcat](../capturas/29_ldapmodify_y_slapcat_add_mail.png)
 *Figura 29. Copia, aplicación de `juanvizuete4.ldif` con `ldapmodify` y confirmación con `slapcat | grep "mail"` mostrando de nuevo `mail: juan@g.educaand.es`.*
 
+### 5.5. Eliminación del grupo de prueba `aweb` con `ldapdelete`
+
+Finalmente se elimina el grupo adicional `cn=aweb,ou=group,dc=megainfo214,dc=com` mediante `ldapdelete` para dejar en `ou=group` únicamente el grupo `sistemas` requerido en la práctica, comprobando el borrado con `slapcat | grep aweb`.
+
+```bash
+ldapdelete -x -D "cn=admin,dc=megainfo214,dc=com" -W "cn=aweb,ou=group,dc=megainfo214,dc=com"
+slapcat | grep aweb
+```
+
+![Eliminación de cn=aweb con ldapdelete y verificación con slapcat](../capturas/30_ldapdelete_y_slapcat_aweb.png)
+*Figura 30. Borrado de la entrada `cn=aweb,ou=group,dc=megainfo214,dc=com` mediante `ldapdelete` y comprobación con `slapcat | grep aweb` sin resultados.*
+
 ---
 
 ## 6. Incidencias detectadas, soluciones y fuentes consultadas
@@ -349,8 +360,8 @@ mail: juan@g.educaand.es
 ### Incidencias y observaciones
 
 1. **Errata tipográfica en `/etc/ldap/ldap.conf`:** En la línea `URI` se escribió `ldap://sevidor214.megainfo214.com` (falta la `r` en `servidor214`). En local las consultas funcionaron correctamente porque el primer URI de la lista es `ldap://localhost`, pero para uso remoto o resolución de nombre es necesario corregirlo a `ldap://servidor214.megainfo214.com`.
-2. **Coherencia entre `gidNumber` del usuario y grupos POSIX:** Tras ejecutar `juanvizuete2.ldif`, el atributo `gidNumber` de `juan` quedó en `4000`, mientras que los grupos existentes en `ou=group` son `sistemas` (`2000`) y `aweb` (`3000`). En producción o al integrar un cliente PAM/NSS conviene restaurar `gidNumber: 2000` (o crear el grupo correspondiente / añadir `memberUid: juan` en `cn=sistemas`).
-3. **Estado de avance respecto a la presentación de clase:** Las evidencias documentadas cubren hasta la instalación del servidor, configuración en `cn=config` / `ldap.conf`, carga de estructura DIT y operaciones CRUD con `ldapadd`, `ldapsearch`, `slapcat` y `ldapmodify`. La integración con un equipo cliente (`libnss-ldap`/`libpam-ldap`/`nscd`) y las copias de seguridad (`slapcat`/`slapadd`) quedan pendientes de completar en la siguiente fase de la práctica.
+2. **Coherencia entre `gidNumber` del usuario y grupos POSIX:** Tras ejecutar `juanvizuete2.ldif`, el atributo `gidNumber` de `juan` quedó en `4000`, mientras que en `ou=group` permanece `sistemas` (`2000`) tras eliminar `aweb`. En producción o al integrar un cliente PAM/NSS conviene restaurar `gidNumber: 2000` (o crear el grupo correspondiente / añadir `memberUid: juan` en `cn=sistemas`).
+3. **Estado de avance respecto a la presentación de clase:** Las 30 evidencias documentadas cubren hasta la instalación del servidor, configuración en `cn=config` / `ldap.conf`, carga de estructura DIT y operaciones CRUD completas (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify` y `ldapdelete`). La integración con un equipo cliente (`libnss-ldap`/`libpam-ldap`/`nscd`) y las copias de seguridad (`slapcat`/`slapadd`) quedan pendientes de completar en la siguiente fase de la práctica.
 
 ### Fuentes consultadas
 

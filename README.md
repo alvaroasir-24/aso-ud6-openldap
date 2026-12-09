@@ -5,7 +5,7 @@
 > **Alumno:** Álvaro Martín (`alvaro214` · Equipo 214)  
 > **Última actualización:** 09/12/2026
 
-Repositorio técnico con la memoria de implantación, los ficheros `.ldif` utilizados (con credenciales ocultadas) y las 29 evidencias paso a paso de la instalación y configuración del servicio de directorio **OpenLDAP** sobre **Debian 13 (Trixie)**.
+Repositorio técnico con la memoria de implantación, los ficheros `.ldif` utilizados (con credenciales ocultadas) y las 30 evidencias paso a paso de la instalación y configuración del servicio de directorio **OpenLDAP** sobre **Debian 13 (Trixie)**.
 
 ---
 
@@ -36,7 +36,7 @@ dc=megainfo214,dc=com (organization, dcObject, top)
 │       └── mail: juan@g.educaand.es | jpegPhoto (Base64)
 └── ou=group,dc=megainfo214,dc=com (organizationalUnit, top)
     ├── cn=sistemas,ou=group,dc=megainfo214,dc=com (posixGroup, top — gidNumber: 2000)
-    └── cn=aweb,ou=group,dc=megainfo214,dc=com (posixGroup, top — gidNumber: 3000)
+    └── [cn=aweb,ou=group,dc=megainfo214,dc=com — creado en sistemas.ldif y eliminado posteriormente con ldapdelete]
 ```
 
 ---
@@ -57,10 +57,10 @@ aso-ud6-openldap/
 │   ├── juanvizuete2.ldif                      # Modificación de gidNumber a 4000 (replace)
 │   ├── juanvizuete3.ldif                      # Eliminación del atributo mail (delete)
 │   └── juanvizuete4.ldif                      # Alta de nuevo del atributo mail (add)
-└── capturas/                                  # 29 capturas numeradas secuencialmente
+└── capturas/                                  # 30 capturas numeradas secuencialmente
     ├── 01_instalacion_slapd_ldap_utils.png
     ├── ...
-    └── 29_ldapmodify_y_slapcat_add_mail.png
+    └── 30_ldapdelete_y_slapcat_aweb.png
 ```
 
 ---
@@ -70,11 +70,11 @@ aso-ud6-openldap/
 1. **[`ldif/base.ldif`](ldif/base.ldif)** — Crea los contenedores `ou=people` y `ou=group` bajo `dc=megainfo214,dc=com`.
 2. **[`ldif/sistemas.ldif`](ldif/sistemas.ldif)** — Crea los grupos `sistemas` (`gidNumber: 2000`) y `aweb` (`gidNumber: 3000`) dentro de `ou=group`.
 3. **[`ldif/juan.ldif`](ldif/juan.ldif)** — Crea el usuario `juan` dentro de `ou=people`, con `gidNumber: 2000` (asociado al grupo primario `sistemas`), hash `{MD5}` y `jpegPhoto`.
-4. **Modificaciones con `ldapmodify`** — Pruebas de reemplazo (`juanvizuete.ldif`, `juanvizuete2.ldif`), borrado (`juanvizuete3.ldif`) y adición (`juanvizuete4.ldif`) de atributos sobre `uid=juan`.
+4. **Modificaciones y borrado con `ldapmodify` / `ldapdelete`** — Pruebas de reemplazo (`juanvizuete.ldif`, `juanvizuete2.ldif`), borrado (`juanvizuete3.ldif`) y adición (`juanvizuete4.ldif`) de atributos sobre `uid=juan`, además del borrado final del grupo de prueba `cn=aweb` mediante `ldapdelete`.
 
 ---
 
 ## 5. Documentación completa y entregable
 
-- **Documentación en Markdown (con las 29 capturas y subtítulos):** [docs/memoria-tecnica.md](docs/memoria-tecnica.md)
+- **Documentación en Markdown (con las 30 capturas y subtítulos):** [docs/memoria-tecnica.md](docs/memoria-tecnica.md)
 - **Memoria técnica en PDF:** [docs/Memoria_UD6_OpenLDAP_AlvaroMartin_214.pdf](docs/Memoria_UD6_OpenLDAP_AlvaroMartin_214.pdf)
