@@ -1,0 +1,16 @@
+dn: uid=juan,ou=people,dc=megainfo214,dc=com
+ObjectClass: top
+ObjectClass: posixAccount
+ObjectClass: inetOrgPerson
+ObjectClass: shadowAccount
+uid: juan
+sn: fernandez
+givenName: juan
+cn: juan fernandez
+uidNumber: 2000
+gidNumber: 2000
+userPassword: {MD5}<OCULTO>
+homeDirectory: /home/juan
+loginShell: /bin/bash
+mail: juan@gmail.com
+# jpegPhoto:: <CADENA_BASE64_DE_LA_IMAGEN_JPEG>

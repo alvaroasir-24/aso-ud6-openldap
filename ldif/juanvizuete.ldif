@@ -1,0 +1,4 @@
+dn: uid=juan,ou=people,dc=megainfo214,dc=com
+changetype:modify
+replace: mail
+mail: juan@g.educaand.es

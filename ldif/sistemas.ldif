@@ -1,0 +1,11 @@
+dn: cn=sistemas,ou=group,dc=megainfo214,dc=com
+objectClass: posixGroup
+objectClass: top
+cn: sistemas
+gidnumber: 2000
+
+dn: cn=aweb,ou=group,dc=megainfo214,dc=com
+objectClass: posixGroup
+objectClass: top
+cn: aweb
+gidnumber: 3000

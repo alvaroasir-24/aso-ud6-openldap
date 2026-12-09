@@ -1,0 +1,3 @@
+dn: uid=juan,ou=people,dc=megainfo214,dc=com
+changetype:modify
+delete: mail
