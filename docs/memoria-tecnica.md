@@ -270,6 +270,19 @@ ldapadd -x -W -D cn=admin,dc=megainfo214,dc=com -f juan.ldif
 ![Inserción y verificación de juan.ldif](../capturas/19_ldapadd_y_ldapsearch_juan.png)
 *Figura 19. Alta de `uid=juan` mediante `ldapadd` y comprobación con `ldapsearch -LL`, listando las `6` entradas del árbol DIT.*
 
+### 4.4. Creación del directorio personal de `juan` (`/home/juan`)
+
+Una vez dado de alta `uid=juan` en el directorio LDAP (`uidNumber: 2000`, `gidNumber: 2000`, `homeDirectory: /home/juan`), se prepara su carpeta personal copiando las plantillas de `/etc/skel/.*` y asignando la propiedad recursiva al UID y GID `2000:2000` (`juan:sistemas`).
+
+```bash
+cp -r /etc/skel/.* /home/juan
+chown -R 2000:2000 /home/juan
+ls -la /home/juan
+```
+
+![Creación y permisos de /home/juan](../capturas/31_creacion_home_juan.png)
+*Figura 20. Copia de ficheros base desde `/etc/skel/.*` hacia `/home/juan`, cambio de propietario/grupo a `2000:2000` con `chown -R` y verificación de permisos mediante `ls -la /home/juan`.*
+
 ---
 
 ## 5. Verificación, modificaciones y evidencias
@@ -286,13 +299,13 @@ mail: juan@g.educaand.es
 ```
 
 ![Edición de juanvizuete.ldif](../capturas/20_edicion_juanvizuete_ldif.png)
-*Figura 20. Fichero `juanvizuete.ldif` preparado para reemplazar el atributo `mail` por `juan@g.educaand.es`.*
+*Figura 21. Fichero `juanvizuete.ldif` preparado para reemplazar el atributo `mail` por `juan@g.educaand.es`.*
 
 ![Aplicación de juanvizuete.ldif con ldapmodify](../capturas/21_ldapmodify_juanvizuete_mail.png)
-*Figura 21. Ejecución de `ldapmodify -x -D "cn=admin,dc=megainfo214,dc=com" -W -f juanvizuete.ldif` modificando la entrada de `juan`.*
+*Figura 22. Ejecución de `ldapmodify -x -D "cn=admin,dc=megainfo214,dc=com" -W -f juanvizuete.ldif` modificando la entrada de `juan`.*
 
 ![Verificación en slapcat del nuevo correo](../capturas/22_slapcat_verificacion_mail.png)
-*Figura 22. Salida de `slapcat` confirmando la actualización de `mail: juan@g.educaand.es` y la marca temporal `modifyTimestamp`.*
+*Figura 23. Salida de `slapcat` confirmando la actualización de `mail: juan@g.educaand.es` y la marca temporal `modifyTimestamp`.*
 
 ### 5.2. Modificación del atributo `gidNumber` (`juanvizuete2.ldif`)
 
@@ -304,13 +317,13 @@ gidnumber: 4000
 ```
 
 ![Edición de juanvizuete2.ldif](../capturas/23_edicion_juanvizuete2_ldif.png)
-*Figura 23. Fichero `juanvizuete2.ldif` con `replace: gidnumber` para asignar el valor `4000`.*
+*Figura 24. Fichero `juanvizuete2.ldif` con `replace: gidnumber` para asignar el valor `4000`.*
 
 ![Aplicación de juanvizuete2.ldif con ldapmodify](../capturas/24_ldapmodify_juanvizuete2_gid.png)
-*Figura 24. Ejecución de `ldapmodify` aplicando `juanvizuete2.ldif` sobre `uid=juan`.*
+*Figura 25. Ejecución de `ldapmodify` aplicando `juanvizuete2.ldif` sobre `uid=juan`.*
 
 ![Verificación en slapcat del nuevo gidNumber](../capturas/25_slapcat_verificacion_gid.png)
-*Figura 25. Comprobación en `slapcat` de que `gidNumber` ha pasado a valer `4000`.*
+*Figura 26. Comprobación en `slapcat` de que `gidNumber` ha pasado a valer `4000`.*
 
 ### 5.3. Eliminación del atributo `mail` (`juanvizuete3.ldif`)
 
@@ -321,10 +334,10 @@ delete: mail
 ```
 
 ![Edición de juanvizuete3.ldif](../capturas/26_edicion_juanvizuete3_ldif.png)
-*Figura 26. Fichero `juanvizuete3.ldif` con la directiva `delete: mail` para suprimir el correo electrónico de `juan`.*
+*Figura 27. Fichero `juanvizuete3.ldif` con la directiva `delete: mail` para suprimir el correo electrónico de `juan`.*
 
 ![Aplicación y verificación de borrado con slapcat](../capturas/27_ldapmodify_y_slapcat_delete_mail.png)
-*Figura 27. Ejecución de `ldapmodify -f juanvizuete3.ldif` y verificación mediante `slapcat | grep "mail"`, sin devolver coincidencias.*
+*Figura 28. Ejecución de `ldapmodify -f juanvizuete3.ldif` y verificación mediante `slapcat | grep "mail"`, sin devolver coincidencias.*
 
 ### 5.4. Adición de nuevo del atributo `mail` (`juanvizuete4.ldif`)
 
@@ -336,10 +349,10 @@ mail: juan@g.educaand.es
 ```
 
 ![Edición de juanvizuete4.ldif](../capturas/28_edicion_juanvizuete4_ldif.png)
-*Figura 28. Fichero `juanvizuete4.ldif` con `add: mail` para volver a añadir `juan@g.educaand.es`.*
+*Figura 29. Fichero `juanvizuete4.ldif` con `add: mail` para volver a añadir `juan@g.educaand.es`.*
 
 ![Aplicación y comprobación de alta con slapcat](../capturas/29_ldapmodify_y_slapcat_add_mail.png)
-*Figura 29. Copia, aplicación de `juanvizuete4.ldif` con `ldapmodify` y confirmación con `slapcat | grep "mail"` mostrando de nuevo `mail: juan@g.educaand.es`.*
+*Figura 30. Copia, aplicación de `juanvizuete4.ldif` con `ldapmodify` y confirmación con `slapcat | grep "mail"` mostrando de nuevo `mail: juan@g.educaand.es`.*
 
 ### 5.5. Eliminación del grupo de prueba `aweb` con `ldapdelete`
 
@@ -351,7 +364,7 @@ slapcat | grep aweb
 ```
 
 ![Eliminación de cn=aweb con ldapdelete y verificación con slapcat](../capturas/30_ldapdelete_y_slapcat_aweb.png)
-*Figura 30. Borrado de la entrada `cn=aweb,ou=group,dc=megainfo214,dc=com` mediante `ldapdelete` y comprobación con `slapcat | grep aweb` sin resultados.*
+*Figura 31. Borrado de la entrada `cn=aweb,ou=group,dc=megainfo214,dc=com` mediante `ldapdelete` y comprobación con `slapcat | grep aweb` sin resultados.*
 
 ---
 
@@ -361,7 +374,7 @@ slapcat | grep aweb
 
 1. **Errata tipográfica en `/etc/ldap/ldap.conf`:** En la línea `URI` se escribió `ldap://sevidor214.megainfo214.com` (falta la `r` en `servidor214`). En local las consultas funcionaron correctamente porque el primer URI de la lista es `ldap://localhost`, pero para uso remoto o resolución de nombre es necesario corregirlo a `ldap://servidor214.megainfo214.com`.
 2. **Coherencia entre `gidNumber` del usuario y grupos POSIX:** Tras ejecutar `juanvizuete2.ldif`, el atributo `gidNumber` de `juan` quedó en `4000`, mientras que en `ou=group` permanece `sistemas` (`2000`) tras eliminar `aweb`. En producción o al integrar un cliente PAM/NSS conviene restaurar `gidNumber: 2000` (o crear el grupo correspondiente / añadir `memberUid: juan` en `cn=sistemas`).
-3. **Estado de avance respecto a la presentación de clase:** Las 30 evidencias documentadas cubren hasta la instalación del servidor, configuración en `cn=config` / `ldap.conf`, carga de estructura DIT y operaciones CRUD completas (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify` y `ldapdelete`). La integración con un equipo cliente (`libnss-ldap`/`libpam-ldap`/`nscd`) y las copias de seguridad (`slapcat`/`slapadd`) quedan pendientes de completar en la siguiente fase de la práctica.
+3. **Estado de avance respecto a la presentación de clase:** Las 31 evidencias documentadas cubren hasta la instalación del servidor, configuración en `cn=config` / `ldap.conf`, carga de estructura DIT, creación del directorio personal `/home/juan` y operaciones CRUD completas (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify` y `ldapdelete`). La integración con un equipo cliente (`libnss-ldap`/`libpam-ldap`/`nscd`) y las copias de seguridad (`slapcat`/`slapadd`) quedan pendientes de completar en la siguiente fase de la práctica.
 
 ### Fuentes consultadas
 
