@@ -69,6 +69,11 @@ aso-ud6-openldap/
 │       ├── 04_cliente_ping_servidor.png
 │       ├── 05_cliente_nmap_389.png
 │       ├── 06_cliente_config_nslcd_uri.png
-│       └── 07_cliente_config_libnss_ldapd.png
+│       ├── 07_cliente_config_libnss_ldapd.png
+│       ├── 08_cliente_ldap_conf.png
+│       ├── 09_cliente_nscd_stop.png
+│       ├── 10_cliente_nsswitch_conf.png
+│       ├── 11_cliente_nscd_start_status.png
+│       └── 12_cliente_getent_passwd.png
 └── docs/                                      # Entregables en DOCX y PDF (sin modificar durante Parte 2)
 ```
