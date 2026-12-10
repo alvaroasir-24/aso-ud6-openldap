@@ -13,7 +13,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | Parte | Documento | Descripción |
 | :--- | :--- | :--- |
 | **Parte 1** | [`PARTE1/1.md`](PARTE1/1.md) | **Configuración del servidor OpenLDAP** (`servidor214.megainfo214.com` · `172.26.5.214/16`): instalación, `cn=config`, árbol DIT, ficheros LDIF, `/home/juan` y pruebas CRUD (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify`, `ldapdelete`). |
-| **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`debian214` · `172.26.5.114/16`): preparación de red, resolución de nombres, test de conectividad, librerías NSS/PAM y autenticación contra `servidor214` *(en progreso)*. |
+| **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, test de conectividad, librerías NSS/PAM y autenticación contra `servidor214` *(en progreso)*. |
 
 ---
 
@@ -22,7 +22,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | Rol | Equipo / Hostname | Sistema Operativo | Dirección IP | Dominio / Base DN |
 | :--- | :--- | :--- | :--- | :--- |
 | **Servidor OpenLDAP** | `servidor214.megainfo214.com` | Debian 13 (Trixie) `amd64` | `172.26.5.214/16` | `megainfo214.com` (`dc=megainfo214,dc=com`) |
-| **Cliente LDAP** | `debian214` | Debian 13 (Trixie) `amd64` | `172.26.5.114/16` | `megainfo214.com` (`dc=megainfo214,dc=com`) |
+| **Cliente LDAP** | `cliente214.megainfo214.com` | Debian 13 (Trixie) `amd64` | `172.26.5.114/16` | `megainfo214.com` (`dc=megainfo214,dc=com`) |
 
 ---
 
@@ -63,6 +63,8 @@ aso-ud6-openldap/
 ├── capturas/
 │   ├── 01_instalacion_slapd_ldap_utils.png ... 31_creacion_home_juan.png
 │   └── parte2/
-│       └── 01_cliente_ip_a.png
+│       ├── 01_cliente_ip_a.png
+│       ├── 02_cliente_hostname.png
+│       └── 03_cliente_hosts.png
 └── docs/                                      # Entregables en DOCX y PDF (sin modificar durante Parte 2)
 ```
