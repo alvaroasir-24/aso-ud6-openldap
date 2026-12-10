@@ -65,6 +65,8 @@ aso-ud6-openldap/
 │   └── parte2/
 │       ├── 01_cliente_ip_a.png
 │       ├── 02_cliente_hostname.png
-│       └── 03_cliente_hosts.png
+│       ├── 03_cliente_hosts.png
+│       ├── 04_cliente_ping_servidor.png
+│       └── 05_cliente_nmap_389.png
 └── docs/                                      # Entregables en DOCX y PDF (sin modificar durante Parte 2)
 ```
