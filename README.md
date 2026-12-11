@@ -13,7 +13,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | Parte | Documento | Descripción |
 | :--- | :--- | :--- |
 | **Parte 1** | [`PARTE1/1.md`](PARTE1/1.md) | **Configuración del servidor OpenLDAP** (`servidor214.megainfo214.com` · `172.26.5.214/16`): instalación, `cn=config`, árbol DIT, ficheros LDIF, `/home/juan` y pruebas CRUD (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify`, `ldapdelete`). |
-| **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, test de conectividad, librerías NSS/PAM y autenticación contra `servidor214` *(en progreso)*. |
+| **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, `ping`, `nmap`, `nslcd`, `libnss-ldapd`, `ldap.conf`, `nsswitch.conf`, `nscd`, `getent`, `pam_mkhomedir.so` y acceso con `su juan` (15 capturas). |
 
 ---
 
@@ -51,7 +51,7 @@ aso-ud6-openldap/
 ├── PARTE1/
 │   └── 1.md                                   # Documentación completa del servidor (31 capturas)
 ├── PARTE2/
-│   └── 2.md                                   # Documentación del cliente LDAP (en progreso)
+│   └── 2.md                                   # Documentación del cliente LDAP (15 capturas)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -78,5 +78,5 @@ aso-ud6-openldap/
 │       ├── 13_cliente_getent_group.png
 │       ├── 14_cliente_pam_common_session.png
 │       └── 15_cliente_su_juan_home.png
-└── docs/                                      # Entregables en DOCX y PDF (sin modificar durante Parte 2)
+└── docs/                                      # Entregables completos en DOCX y PDF (46 capturas)
 ```
