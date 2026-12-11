@@ -71,7 +71,8 @@ aso-ud6-openldap/
 │       └── 15_cliente_su_juan_home.png
 │   └── parte3/
 │       ├── 01_nfs_servidor_instalacion.png
-│       └── 02_nfs_servidor_exports.png
+│       ├── 02_nfs_servidor_exports.png
+│       └── 03_nfs_servidor_exportfs_showmount.png
 └── docs/                                      # Entregables en DOCX y PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.docx
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
