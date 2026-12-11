@@ -78,7 +78,9 @@ aso-ud6-openldap/
 │       ├── 13_cliente_getent_group.png
 │       ├── 14_cliente_pam_common_session.png
 │       └── 15_cliente_su_juan_home.png
-└── docs/                                      # Entregable completo (plantilla oficial rellena en DOCX y PDF, 46 capturas)
+└── docs/                                      # Entregables en DOCX y PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.docx
-    └── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.docx
+    └── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
 ```
