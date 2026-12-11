@@ -76,6 +76,7 @@ aso-ud6-openldap/
 │       ├── 11_cliente_nscd_start_status.png
 │       ├── 12_cliente_getent_passwd.png
 │       ├── 13_cliente_getent_group.png
-│       └── 14_cliente_pam_common_session.png
+│       ├── 14_cliente_pam_common_session.png
+│       └── 15_cliente_su_juan_home.png
 └── docs/                                      # Entregables en DOCX y PDF (sin modificar durante Parte 2)
 ```
