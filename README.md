@@ -14,6 +14,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | :--- | :--- | :--- |
 | **Parte 1** | [`PARTE1/1.md`](PARTE1/1.md) | **Configuración del servidor OpenLDAP** (`servidor214.megainfo214.com` · `172.26.5.214/16`): instalación, `cn=config`, árbol DIT, ficheros LDIF, `/home/juan` y pruebas CRUD (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify`, `ldapdelete`). |
 | **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, `ping`, `nmap`, `nslcd`, `libnss-ldapd`, `ldap.conf`, `nsswitch.conf`, `nscd`, `getent`, `pam_mkhomedir.so` y acceso con `su juan` (15 capturas). |
+| **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` y compartición de `/home` en red *(en progreso)*. |
 
 ---
 
@@ -52,6 +53,8 @@ aso-ud6-openldap/
 │   └── 1.md                                   # Documentación completa del servidor (31 capturas)
 ├── PARTE2/
 │   └── 2.md                                   # Documentación del cliente LDAP (15 capturas)
+├── PARTE3/
+│   └── 3.md                                   # Documentación de NFS en servidor y cliente (en progreso)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -64,20 +67,10 @@ aso-ud6-openldap/
 │   ├── 01_instalacion_slapd_ldap_utils.png ... 31_creacion_home_juan.png
 │   └── parte2/
 │       ├── 01_cliente_ip_a.png
-│       ├── 02_cliente_hostname.png
-│       ├── 03_cliente_hosts.png
-│       ├── 04_cliente_ping_servidor.png
-│       ├── 05_cliente_nmap_389.png
-│       ├── 06_cliente_config_nslcd_uri.png
-│       ├── 07_cliente_config_libnss_ldapd.png
-│       ├── 08_cliente_ldap_conf.png
-│       ├── 09_cliente_nscd_stop.png
-│       ├── 10_cliente_nsswitch_conf.png
-│       ├── 11_cliente_nscd_start_status.png
-│       ├── 12_cliente_getent_passwd.png
-│       ├── 13_cliente_getent_group.png
-│       ├── 14_cliente_pam_common_session.png
+│       ├── ...
 │       └── 15_cliente_su_juan_home.png
+│   └── parte3/
+│       └── 01_nfs_servidor_instalacion.png
 └── docs/                                      # Entregables en DOCX y PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.docx
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
