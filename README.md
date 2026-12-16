@@ -14,7 +14,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | :--- | :--- | :--- |
 | **Parte 1** | [`PARTE1/1.md`](PARTE1/1.md) | **Configuración del servidor OpenLDAP** (`servidor214.megainfo214.com` · `172.26.5.214/16`): instalación, `cn=config`, árbol DIT, ficheros LDIF, `/home/juan` y pruebas CRUD (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify`, `ldapdelete`). |
 | **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, `ping`, `nmap`, `nslcd`, `libnss-ldapd`, `ldap.conf`, `nsswitch.conf`, `nscd`, `getent`, `pam_mkhomedir.so` y acceso con `su juan` (15 capturas). |
-| **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` / `nfs-common`, `/etc/exports`, `showmount`, montaje persistente en `/etc/fstab`, `mount -a` (`nfs4`) y prueba de escritura/lectura compartida (9 capturas). |
+| **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` / `nfs-common`, `/etc/exports`, `showmount`, montaje persistente en `/etc/fstab`, `mount -a` (`nfs4`), prueba compartida y migración de `/home/nfs/juan` en OpenLDAP (14 capturas). |
 
 ---
 
@@ -54,11 +54,12 @@ aso-ud6-openldap/
 ├── PARTE2/
 │   └── 2.md                                   # Documentación del cliente LDAP (15 capturas)
 ├── PARTE3/
-│   └── 3.md                                   # Documentación de NFS en servidor y cliente (9 capturas)
+│   └── 3.md                                   # Documentación de NFS y home centralizado (14 capturas)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
 │   ├── juan.ldif
+│   ├── juannfs.ldif
 │   ├── juanvizuete.ldif
 │   ├── juanvizuete2.ldif
 │   ├── juanvizuete3.ldif
@@ -78,7 +79,12 @@ aso-ud6-openldap/
 │       ├── 06_nfs_cliente_fstab.png
 │       ├── 07_nfs_cliente_mount_df.png
 │       ├── 08_nfs_cliente_touch.png
-│       └── 09_nfs_servidor_ls.png
+│       ├── 09_nfs_servidor_ls.png
+│       ├── 10_nfs_servidor_rm_home_juan.png
+│       ├── 11_nfs_servidor_mkdir_chown_juan.png
+│       ├── 12_nfs_juannfs_ldif.png
+│       ├── 13_nfs_ldapmodify_slapcat_home.png
+│       └── 14_nfs_cliente_ls_nfs_juan.png
 └── docs/                                      # Entregables en DOCX y PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.docx
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
