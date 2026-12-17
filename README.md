@@ -15,6 +15,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 1** | [`PARTE1/1.md`](PARTE1/1.md) | **Configuración del servidor OpenLDAP** (`servidor214.megainfo214.com` · `172.26.5.214/16`): instalación, `cn=config`, árbol DIT, ficheros LDIF, `/home/juan` y pruebas CRUD (`ldapadd`, `ldapsearch`, `slapcat`, `ldapmodify`, `ldapdelete`). |
 | **Parte 2** | [`PARTE2/2.md`](PARTE2/2.md) | **Configuración del cliente LDAP** (`cliente214.megainfo214.com` · `172.26.5.114/16`): preparación de red, `/etc/hostname`, `/etc/hosts`, `ping`, `nmap`, `nslcd`, `libnss-ldapd`, `ldap.conf`, `nsswitch.conf`, `nscd`, `getent`, `pam_mkhomedir.so` y acceso con `su juan` (15 capturas). |
 | **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` / `nfs-common`, `/etc/exports`, `showmount`, montaje persistente en `/etc/fstab`, `mount -a` (`nfs4`), prueba compartida y migración de `/home/nfs/juan` en OpenLDAP (14 capturas). |
+| **Parte 4** | [`PARTE4/4.md`](PARTE4/4.md) | **Servicio de Correo LDAP** (Evolution): libreta de direcciones `alvaro214cliente` conectada a `servidor214.megainfo214.com:389` (`dc=megainfo214,dc=com`, `Subárbol`) y verificación de contactos (`juan@g.educaand.es`, `jpegPhoto`) (3 capturas). |
 
 ---
 
@@ -55,6 +56,8 @@ aso-ud6-openldap/
 │   └── 2.md                                   # Documentación del cliente LDAP (15 capturas)
 ├── PARTE3/
 │   └── 3.md                                   # Documentación de NFS y home centralizado (14 capturas)
+├── PARTE4/
+│   └── 4.md                                   # Documentación del servicio de correo LDAP en Evolution (3 capturas)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -85,11 +88,17 @@ aso-ud6-openldap/
 │       ├── 12_nfs_juannfs_ldif.png
 │       ├── 13_nfs_ldapmodify_slapcat_home.png
 │       └── 14_nfs_cliente_ls_nfs_juan.png
+│   └── parte4/
+│       ├── 01_correo_ldap_conexion.png
+│       ├── 02_correo_ldap_busqueda.png
+│       └── 03_correo_ldap_contactos_evolution.png
 └── docs/                                      # Entregables en DOCX y PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.docx
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.docx
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración NFS Openldap.docx
-    └── Tarea.-Act.Evaluable-Configuración NFS Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Configuración NFS Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Servicio de Correo Openldap.docx
+    └── Tarea.-Act.Evaluable-Servicio de Correo Openldap.pdf
 ```
