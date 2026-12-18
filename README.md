@@ -18,6 +18,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 4** | [`PARTE4/4.md`](PARTE4/4.md) | **Servicio de Correo LDAP** (Evolution): libreta de direcciones `alvaro214cliente` conectada a `servidor214.megainfo214.com:389` (`dc=megainfo214,dc=com`, `Subárbol`) y verificación de contactos (`juan@g.educaand.es`, `jpegPhoto`) (3 capturas). |
 | **Parte 5** | [`PARTE5/5.md`](PARTE5/5.md) | **Moodle con OpenLDAP** (`cliente214`): instalación de Moodle 5.0.11+ sobre Apache/PHP 8.4/MariaDB, configuración de `auth_ldap` contra `servidor214.megainfo214.com` e inicio de sesión con `juan` (20 capturas). |
 | **Parte 6** | [`PARTE6/6.md`](PARTE6/6.md) | **Script masivo y LAM** (`servidor214` ↔ `cliente214`): `datos.txt`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd`, `slapcat`, Evolution y gestión web con **LDAP Account Manager** (11 capturas). |
+| **Parte 7** | [`PARTE7/7.md`](PARTE7/7.md) | **Script de perfiles móviles** (`servidor214` ↔ `cliente214`): creación automatizada de directorios personales en `/home/nfs/` a partir de `listado_final` *(1 captura · en progreso)*. |
 
 ---
 
@@ -64,6 +65,8 @@ aso-ud6-openldap/
 │   └── 5.md                                   # Documentación de Moodle 5.0.11+ con OpenLDAP (20 capturas)
 ├── PARTE6/
 │   └── 6.md                                   # Documentación del script masivo y LAM (11 capturas)
+├── PARTE7/
+│   └── 7.md                                   # Documentación del script de perfiles móviles (1 captura · en progreso)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -103,6 +106,8 @@ aso-ud6-openldap/
 │   └── parte6/
 │       ├── 01_creacion_masiva_tree_datos.png ... 06_evolution_contactos_masivos.png
 │       └── 07_lam_instalacion.png ... 11_lam_detalle_alopez_foto.png
+│   └── parte7/
+│       └── 01_listado_final_perfiles_moviles.png
 └── docs/                                      # Entregables en PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
