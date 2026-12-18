@@ -17,7 +17,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` / `nfs-common`, `/etc/exports`, `showmount`, montaje persistente en `/etc/fstab`, `mount -a` (`nfs4`), prueba compartida y migración de `/home/nfs/juan` en OpenLDAP (14 capturas). |
 | **Parte 4** | [`PARTE4/4.md`](PARTE4/4.md) | **Servicio de Correo LDAP** (Evolution): libreta de direcciones `alvaro214cliente` conectada a `servidor214.megainfo214.com:389` (`dc=megainfo214,dc=com`, `Subárbol`) y verificación de contactos (`juan@g.educaand.es`, `jpegPhoto`) (3 capturas). |
 | **Parte 5** | [`PARTE5/5.md`](PARTE5/5.md) | **Moodle con OpenLDAP** (`cliente214`): instalación de Moodle 5.0.11+ sobre Apache/PHP 8.4/MariaDB, configuración de `auth_ldap` contra `servidor214.megainfo214.com` e inicio de sesión con `juan` (20 capturas). |
-| **Parte 6** | [`PARTE6/6.md`](PARTE6/6.md) | **Script de inserción de usuarios LDAP** (`servidor214` ↔ `cliente214`): `datos.txt`, `imagenes/`, `creacionUsuarios.sh`, generación de `usuarios.ldif`, `ldapadd`, `slapcat` y comprobación en Evolution *(6 capturas · en progreso)*. |
+| **Parte 6** | [`PARTE6/6.md`](PARTE6/6.md) | **Script masivo y LAM** (`servidor214` ↔ `cliente214`): `datos.txt`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd`, `slapcat`, Evolution y gestión web con **LDAP Account Manager** *(11 capturas · en progreso)*. |
 
 ---
 
@@ -101,12 +101,8 @@ aso-ud6-openldap/
 │   └── parte5/
 │       └── 01_moodle_mariadb_bd.png ... 20_moodle_perfil_juan.png
 │   └── parte6/
-│       ├── 01_creacion_masiva_tree_datos.png
-│       ├── 02_script_creacion_usuarios.png
-│       ├── 03_usuarios_ldif_generado.png
-│       ├── 04_ldapadd_usuarios.png
-│       ├── 05_slapcat_lperez.png
-│       └── 06_evolution_contactos_masivos.png
+│       ├── 01_creacion_masiva_tree_datos.png ... 06_evolution_contactos_masivos.png
+│       └── 07_lam_instalacion.png ... 11_lam_detalle_alopez_foto.png
 └── docs/                                      # Entregables en PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
