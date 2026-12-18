@@ -17,7 +17,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 3** | [`PARTE3/3.md`](PARTE3/3.md) | **Configuración de NFS** (`servidor214` ↔ `cliente214`): instalación de `nfs-kernel-server` / `nfs-common`, `/etc/exports`, `showmount`, montaje persistente en `/etc/fstab`, `mount -a` (`nfs4`), prueba compartida y migración de `/home/nfs/juan` en OpenLDAP (14 capturas). |
 | **Parte 4** | [`PARTE4/4.md`](PARTE4/4.md) | **Servicio de Correo LDAP** (Evolution): libreta de direcciones `alvaro214cliente` conectada a `servidor214.megainfo214.com:389` (`dc=megainfo214,dc=com`, `Subárbol`) y verificación de contactos (`juan@g.educaand.es`, `jpegPhoto`) (3 capturas). |
 | **Parte 5** | [`PARTE5/5.md`](PARTE5/5.md) | **Moodle con OpenLDAP** (`cliente214`): instalación de Moodle 5.0.11+ sobre Apache/PHP 8.4/MariaDB, configuración de `auth_ldap` contra `servidor214.megainfo214.com` e inicio de sesión con `juan` (20 capturas). |
-| **Parte 6** | [`PARTE6/6.md`](PARTE6/6.md) | **Script masivo y LAM** (`servidor214` ↔ `cliente214`): `datos.txt`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd`, `slapcat`, Evolution y gestión web con **LDAP Account Manager** *(11 capturas · en progreso)*. |
+| **Parte 6** | [`PARTE6/6.md`](PARTE6/6.md) | **Script masivo y LAM** (`servidor214` ↔ `cliente214`): `datos.txt`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd`, `slapcat`, Evolution y gestión web con **LDAP Account Manager** (11 capturas). |
 
 ---
 
@@ -63,7 +63,7 @@ aso-ud6-openldap/
 ├── PARTE5/
 │   └── 5.md                                   # Documentación de Moodle 5.0.11+ con OpenLDAP (20 capturas)
 ├── PARTE6/
-│   └── 6.md                                   # Documentación del script de inserción masiva de usuarios (en progreso)
+│   └── 6.md                                   # Documentación del script masivo y LAM (11 capturas)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -108,5 +108,6 @@ aso-ud6-openldap/
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración NFS Openldap.pdf
     ├── Tarea.-Act.Evaluable-Servicio de Correo Openldap.pdf
-    └── Tarea.-Act.Evaluable-Moodle Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Moodle Openldap.pdf
+    └── Tarea.-Act.Evaluable-Script Usuarios y LAM Openldap.pdf
 ```
