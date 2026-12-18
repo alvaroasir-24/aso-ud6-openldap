@@ -19,7 +19,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 5** | [`PARTE5/5.md`](PARTE5/5.md) | **Moodle con OpenLDAP** (`cliente214`): instalación de Moodle 5.0.11+ sobre Apache/PHP 8.4/MariaDB, configuración de `auth_ldap` contra `servidor214.megainfo214.com` e inicio de sesión con `juan` (20 capturas). |
 | **Parte 6A** | [`PARTE6/6_script.md`](PARTE6/6_script.md) | **Script de inserción de usuarios LDAP** (`servidor214`): `datos.txt`, `imagenes/`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd` y `slapcat` (5 capturas). |
 | **Parte 6B** | [`PARTE6/6_interfaz_grafica.md`](PARTE6/6_interfaz_grafica.md) | **Interfaz gráfica LDAP** (Evolution y LAM): libreta de contactos en Evolution y administración web con **LDAP Account Manager v9.8** (6 capturas). |
-| **Parte 7** | [`PARTE7/7.md`](PARTE7/7.md) | **Script de perfiles móviles** (`servidor214` ↔ `cliente214`): creación automatizada de `/home/nfs/<usuario>` y modificación en OpenLDAP con `ejer5.sh` y `ldapmodify` *(3 capturas · en progreso)*. |
+| **Parte 7** | [`PARTE7/7.md`](PARTE7/7.md) | **Script de perfiles móviles** (`servidor214` ↔ `cliente214`): creación automatizada de `/home/nfs/<usuario>`, `ejer5.sh`, `ldapmodify` y comprobación en `cliente214`/`servidor214` (3 capturas). |
 
 ---
 
@@ -68,7 +68,7 @@ aso-ud6-openldap/
 │   ├── 6_script.md                            # Script de inserción masiva de usuarios (5 capturas)
 │   └── 6_interfaz_grafica.md                  # Gestión gráfica en Evolution y LAM (6 capturas)
 ├── PARTE7/
-│   └── 7.md                                   # Documentación del script de perfiles móviles (3 capturas · en progreso)
+│   └── 7.md                                   # Documentación del script de perfiles móviles (3 capturas)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -118,5 +118,6 @@ aso-ud6-openldap/
     ├── Tarea.-Act.Evaluable-Configuración NFS Openldap.pdf
     ├── Tarea.-Act.Evaluable-Servicio de Correo Openldap.pdf
     ├── Tarea.-Act.Evaluable-Moodle Openldap.pdf
-    └── Tarea.-Act.Evaluable-Script Usuarios y LAM Openldap.pdf
+    ├── Tarea.-Act.Evaluable-Script Usuarios y LAM Openldap.pdf
+    └── Tarea.-Act.Evaluable-Perfiles Moviles Openldap.pdf
 ```
