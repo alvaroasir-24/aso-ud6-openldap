@@ -19,7 +19,7 @@ Repositorio técnico con la documentación paso a paso, los ficheros `.ldif` uti
 | **Parte 5** | [`PARTE5/5.md`](PARTE5/5.md) | **Moodle con OpenLDAP** (`cliente214`): instalación de Moodle 5.0.11+ sobre Apache/PHP 8.4/MariaDB, configuración de `auth_ldap` contra `servidor214.megainfo214.com` e inicio de sesión con `juan` (20 capturas). |
 | **Parte 6A** | [`PARTE6/6_script.md`](PARTE6/6_script.md) | **Script de inserción de usuarios LDAP** (`servidor214`): `datos.txt`, `imagenes/`, `creacionUsuarios.sh`, `usuarios.ldif`, `ldapadd` y `slapcat` (5 capturas). |
 | **Parte 6B** | [`PARTE6/6_interfaz_grafica.md`](PARTE6/6_interfaz_grafica.md) | **Interfaz gráfica LDAP** (Evolution y LAM): libreta de contactos en Evolution y administración web con **LDAP Account Manager v9.8** (6 capturas). |
-| **Parte 7** | [`PARTE7/7.md`](PARTE7/7.md) | **Script de perfiles móviles** (`servidor214` ↔ `cliente214`): creación automatizada de directorios personales en `/home/nfs/` a partir de `listado_final` *(1 captura · en progreso)*. |
+| **Parte 7** | [`PARTE7/7.md`](PARTE7/7.md) | **Script de perfiles móviles** (`servidor214` ↔ `cliente214`): creación automatizada de `/home/nfs/<usuario>` y modificación en OpenLDAP con `ejer5.sh` y `ldapmodify` *(3 capturas · en progreso)*. |
 
 ---
 
@@ -68,7 +68,7 @@ aso-ud6-openldap/
 │   ├── 6_script.md                            # Script de inserción masiva de usuarios (5 capturas)
 │   └── 6_interfaz_grafica.md                  # Gestión gráfica en Evolution y LAM (6 capturas)
 ├── PARTE7/
-│   └── 7.md                                   # Documentación del script de perfiles móviles (1 captura · en progreso)
+│   └── 7.md                                   # Documentación del script de perfiles móviles (3 capturas · en progreso)
 ├── ldif/                                      # Ficheros LDIF (contraseñas ocultadas)
 │   ├── base.ldif
 │   ├── sistemas.ldif
@@ -109,7 +109,9 @@ aso-ud6-openldap/
 │       ├── 01_creacion_masiva_tree_datos.png ... 06_evolution_contactos_masivos.png
 │       └── 07_lam_instalacion.png ... 11_lam_detalle_alopez_foto.png
 │   └── parte7/
-│       └── 01_listado_final_perfiles_moviles.png
+│       ├── 01_listado_final_perfiles_moviles.png
+│       ├── 02_script_ejer5_sh.png
+│       └── 03_ejer5_ldapmodify.png
 └── docs/                                      # Entregables en PDF (plantilla oficial)
     ├── Tarea.-Act.Evaluable-Instalación y configuración Servidor Openldap.pdf
     ├── Tarea.-Act.Evaluable-Configuración Cliente Openldap.pdf
